@@ -1,0 +1,40 @@
+-- Script Farm Boss CDVN VIP
+-- Bypass Anti Kick - Update 09/07/2025
+-- Made by Cuong
+
+local success, err = pcall(function()
+    repeat wait() until game:IsLoaded()
+
+    -- Anti Kick
+    local mt = getrawmetatable(game)
+    setreadonly(mt, false)
+    local old = mt.__namecall
+    mt.__namecall = newcclosure(function(self, ...)
+        local method = getnamecallmethod()
+        if method == "Kick" then
+            return nil
+        end
+        return old(self, ...)
+    end)
+
+    -- Auto Farm Boss
+    spawn(function()
+        while task.wait(1) do
+            for _,v in pairs(game.Workspace:GetDescendants()) do
+                if v:IsA("Model") and v:FindFirstChild("Humanoid") and v.Humanoid.Health > 0 then
+                    if string.match(v.Name:lower(), "boss") then
+                        game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = v.HumanoidRootPart.CFrame * CFrame.new(0,5,0)
+                        -- auto attack
+                        for i=1,5 do
+                            game:GetService("ReplicatedStorage").RemoteEvent:FireServer(v) 
+                        end
+                    end
+                end
+            end
+        end
+    end)
+end)
+
+if not success then
+    warn("Lỗi Script:", err)
+end
